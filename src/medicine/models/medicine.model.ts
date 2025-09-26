@@ -1,5 +1,7 @@
-import { BelongsTo, Column, DataType, ForeignKey, Model, Table } from "sequelize-typescript"
+import { BelongsTo, BelongsToMany, Column, DataType, ForeignKey, Model, Table } from "sequelize-typescript"
 import { MedicineType } from "src/medicine-type/models/medicine-type.model"
+import { Pharmaci } from "src/pharmacis/models/pharmaci.model"
+import { Stock } from "src/stock/models/stock.model"
 
 
 interface IMedicineCreationAtth{
@@ -56,5 +58,8 @@ export class Medicine extends Model<Medicine, IMedicineCreationAtth> {
   declare medicine_typeId: number;
 
     @BelongsTo(()=>MedicineType)
-    medicineType:MedicineType  
+    medicineType:MedicineType 
+    
+    @BelongsToMany(()=>Pharmaci, ()=>Stock)
+    pharmacis:Pharmaci[]
 }

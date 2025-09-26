@@ -9,6 +9,10 @@ import { Region } from './region/models/region.models';
 import { MedicineType } from './medicine-type/models/medicine-type.model';
 import { Medicine } from './medicine/models/medicine.model';
 import { Distric } from './distric/models/distric.model';
+import { PharmacisModule } from './pharmacis/pharmacis.module';
+import { StockModule } from './stock/stock.module';
+import { Pharmaci } from './pharmacis/models/pharmaci.model';
+import { Stock } from './stock/models/stock.model';
 
 @Module({
   imports: [ 
@@ -20,12 +24,12 @@ import { Distric } from './distric/models/distric.model';
       username: process.env.PG_USER,
       password: process.env.PG_PASSWORD,
       database: process.env.PG_DATABASE,
-      models:[Region, MedicineType, Medicine, Distric],
+      models:[Region, MedicineType, Medicine, Distric, Pharmaci, Stock],
       autoLoadModels:true,
       logging: false,
       sync: {alter: true}
     }),
-    RegionModule, DistricModule, MedicineTypeModule, MedicineModule
+    RegionModule, DistricModule, MedicineTypeModule, MedicineModule, PharmacisModule, StockModule
   ],
   controllers: [],
   providers: [],
